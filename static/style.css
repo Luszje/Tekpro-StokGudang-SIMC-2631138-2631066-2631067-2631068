@@ -4,3 +4,117 @@
 @media(max-width:700px){.scan-intro{display:block;padding:16px}.scan-intro button{width:100%;margin-top:12px}.scan-item{grid-template-columns:1fr auto;gap:10px}.scan-item label{grid-column:1/-1}.scan-item .stepper{grid-column:1}.scan-item .remove-item{grid-column:2}.stepper input{width:66px}.scan-row{display:flex;gap:8px}.scan-row button{padding:10px;white-space:nowrap}.cart-heading{flex-wrap:wrap}.transaction{padding:16px}#scanner video{height:210px}.filters{flex-wrap:wrap}.actions{flex-wrap:wrap}}
 
 #sync-notice{position:fixed;bottom:18px;right:18px;left:280px;padding:14px 18px;border-radius:12px;background:#fff5d8;border:1px solid #e4cd81;z-index:999;box-shadow:0 4px 24px #0001} @media(max-width:700px){#sync-notice{left:16px;right:16px}}
+
+/* UI revision: desktop and narrow-screen layouts. Existing data/form logic unchanged. */
+.workspace, .workspace main, .transaction, .transaction .grid > *, .table-wrap {min-width:0;}
+header select, .filters select, .transaction select {appearance:none; padding-right:36px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23193b34' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 5 5 5-5 5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:20px 20px; background-position:right 14px center;}
+.filters select {background-position:right 13px center;}
+.metric-link {display:block;min-width:0;color:inherit;border-radius:14px;}
+.metric-link article {height:100%;transition:box-shadow .15s,transform .15s;overflow-wrap:anywhere;}
+.metric-link:hover article {box-shadow:0 4px 16px #133d351a;transform:translateY(-2px);}
+.metrics {grid-template-columns:repeat(4,minmax(0,1fr));}
+.priority .button {gap:12px;min-height:46px;padding-right:21px;}
+.action-arrow {display:inline-block;transform:translateX(3px);}
+.catalog-link {display:inline-flex;margin-top:8px;}
+#catalog-search {margin-top:5px;}
+.remove-item[data-archive-id] {display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;}
+.transaction {width:100%;max-width:none;}
+.transaction .grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+.scan-intro {flex-wrap:wrap;}
+.scan-intro > div {min-width:0;flex:1 1 230px;}
+.scan-intro button {flex:0 0 auto;}
+.scan-item {grid-template-columns:minmax(0,1fr) auto auto;}
+.table-wrap {max-width:100%;}
+.login {grid-template-columns:45.45% 54.55%;background:#f4f6f1;}
+.login .brand {padding:clamp(32px,4.85vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;color:#dceacf;}
+.login-wordmark {font-size:20px!important;}
+.login .brand h1 {font-size:clamp(30px,3.2vw,42px);line-height:1.24;margin:0 0 28px;}
+.login .brand p {color:white;font-size:16px;line-height:25px;max-width:410px;margin:0;}
+.login-features {display:grid;gap:22px;margin-bottom:clamp(12px,5vh,64px);}
+.login-features strong {font-size:16px;color:#eef5e8;}
+.login-features small {font-size:13px;color:#acc7ba;}
+.login main {max-width:464px;padding:32px;width:100%;}
+.login form h2 {font-size:30px;line-height:1.45;margin:0 0 12px;}
+.login form p {font-size:15px;margin:0 0 22px;}
+.login form label {font-size:14px;font-weight:600;margin-bottom:16px;}
+.login form input:not([type=hidden]) {height:48px;font-size:15px;font-weight:400;border-color:#d8e2d7;}
+.login form button {height:46px;justify-content:flex-start;font-size:15px;font-weight:400;padding:0 14px;}
+@media(max-width:1150px) {.metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.transaction .grid{gap:16px;}.scan-item{gap:10px;}}
+@media(max-width:850px) {.transaction .grid{grid-template-columns:1fr;}.login .brand{padding:32px;}.login main{padding:24px;}.login form h2{font-size:26px;}}
+@media(max-width:700px) {.login{display:block;}.login .brand{padding:26px 24px;gap:24px;}.login .brand h1{font-size:28px;margin-bottom:0;}.login .brand p,.login-features{display:none;}.login main{max-width:440px;padding:28px 24px;}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.scan-item{grid-template-columns:minmax(0,1fr) auto;}.scan-intro > div{flex-basis:auto;}.scan-intro button{width:100%;}.filters input[type=search]{min-width:0;flex-basis:100%;}}
+@media(prefers-reduced-motion:reduce){.metric-link article{transition:none;}.metric-link:hover article{transform:none;}}
+
+/* Revision 2: warehouse directory and consistent location header */
+.catalog-link {margin-top:16px;}
+header .active-location {display:flex;align-items:center;flex-wrap:nowrap;gap:20px;font-size:13px;white-space:nowrap;line-height:1.3;}
+header .active-location > span {flex:0 0 auto;}
+header .active-location select {width:192px;max-width:100%;height:38px;margin:0;background-color:#dceacf;color:#193b34;font-size:15px;font-weight:600;border:0;border-radius:8px;padding:0 34px 0 20px;background-position:right 14px center;}
+nav details[open] > summary {background:#315c4f;border-radius:8px;color:white;}
+.warehouse-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 36px;}
+.warehouse-search {display:flex;align-items:center;gap:10px;flex:0 1 420px;min-width:0;}
+.warehouse-search input {flex:1;min-width:0;height:46px;border-radius:9px;}
+.warehouse-search button {flex:0 0 auto;}
+.warehouse-card {padding:0 0 8px;overflow:hidden;margin-top:0;}
+.warehouse-card h2 {font-size:19px;padding:19px 24px 16px;margin:0;}
+.warehouse-table th {padding:11px 24px;background:#eaf0e7;}
+.warehouse-table td {padding:16px 24px;overflow-wrap:anywhere;}
+.warehouse-table th:first-child {width:46%;}
+.warehouse-table th:nth-child(2) {width:27%;}
+.location-inactive {background:#edf1eb;color:#5b7067;}
+.location-action {font-weight:600;color:#14664d;display:inline-block;padding:5px 0;}
+.location-selected {color:#5b7067;font-size:13px;}
+.warehouse-empty {text-align:center;color:#5b7067;}
+@media(max-width:700px){header .active-location{gap:8px;font-size:11px;}.active-location select{max-width:168px!important;font-size:13px!important;padding-left:12px!important;}header{gap:8px;}header form{min-width:0;} .warehouse-toolbar{margin-bottom:22px;}.warehouse-search{flex-basis:100%;}.warehouse-toolbar>button{width:100%;}.warehouse-card h2{padding:18px;}.warehouse-table thead{display:none;}.warehouse-table,.warehouse-table tbody,.warehouse-table tr,.warehouse-table td{display:block;width:100%;min-width:0;}.warehouse-table tr{border-bottom:1px solid #dce3da;padding:12px 18px;}.warehouse-table tr:last-child{border-bottom:0;}.warehouse-table td{border:0;padding:6px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;}.warehouse-table td[data-label]::before{content:attr(data-label);font-size:12px;color:#5b7067;flex:0 0 auto;}.warehouse-table td:first-child b{text-align:right;overflow-wrap:anywhere;}.warehouse-table .warehouse-empty{display:block;}}
+@media(max-width:360px){header .active-location{gap:5px;}header .active-location select{max-width:143px!important;}}
+
+/* Revision 3 — original Figma exports, with intrinsic dimensions preserved. */
+.figma-icon{display:block;flex:none;object-fit:contain;vertical-align:middle;}
+.figma-logo{display:block;width:180px;height:32px;object-fit:contain;flex:none;}
+.logo{display:flex;align-items:center;min-height:32px;padding:0 6px;}
+aside>small{padding-left:6px;}
+nav>.nav-root,nav details>summary{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 9px;line-height:1.35;}
+nav>.nav-root{font-size:15px;font-weight:600;}
+nav details>summary{list-style:none;font-size:14px;margin-top:4px;}
+nav details>summary::-webkit-details-marker{display:none;}
+nav details>summary>span:not(.nav-chevron){flex:1;min-width:0;}
+.nav-chevron{display:block;flex:0 0 20px;width:20px;height:20px;background:#cde6d7;mask:url('/static/assets/figma/chevron-right.svg') center/20px 20px no-repeat;}
+nav details[open]>summary .nav-chevron{background:transparent;mask:none;background-image:url('/static/assets/figma/chevron-down.svg');background-repeat:no-repeat;background-position:center;}
+nav details>a{padding-left:26px;}
+.account-link{display:flex;align-items:center;gap:8px;min-width:0;flex:1;}
+.account-link>span{overflow:hidden;text-overflow:ellipsis;min-width:0;}
+footer form{flex:none;}
+header .active-location select,header select{background-image:url('/static/assets/figma/chevron-right.svg');}
+.filters select,.transaction select{background-image:url('/static/assets/figma/chevron-right.svg');}
+.metric-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-width:0;}
+.metric-heading p{min-width:0;overflow-wrap:break-word;}
+.figma-mask{display:block;width:20px;height:20px;flex:none;background:#28715b;mask-position:center;mask-repeat:no-repeat;mask-size:20px 20px;}
+.mask-box{mask-image:url('/static/assets/figma/data-box.svg');}
+.mask-transfer{mask-image:url('/static/assets/figma/transfer.svg');}
+.mask-out{mask-image:url('/static/assets/figma/goods-out.svg');}
+.priority .button{gap:9px;}
+.priority .button .action-arrow{margin-left:3px;}
+.search-input{position:relative;min-width:0;display:flex;align-items:center;}
+.search-input>.figma-icon{position:absolute;left:14px;pointer-events:none;}
+.search-input>input[type=search]{padding-left:44px;width:100%;min-width:0;}
+.warehouse-search .search-input{flex:1;}
+#catalog-search>.search-input{flex:2 1 240px;}
+button[data-scan]{gap:9px;}
+.login-wordmark{display:flex;align-items:center;}
+.login-feature{display:flex;align-items:center;gap:18px;min-width:0;}
+.feature-tile{width:44px;height:44px;background:#215447;display:flex;align-items:center;justify-content:center;border-radius:12px;flex:none;}
+.login-feature small{margin-top:3px;}
+@media(max-width:700px){
+  .menu-open .hamburger{position:fixed;top:12px;right:12px;left:auto;margin-left:0;}
+  .metric-heading{gap:4px;}
+  .priority .button{min-width:0;flex-wrap:wrap;}
+  #catalog-search>.search-input{flex-basis:100%;}
+  .warehouse-search .search-input{min-width:0;}
+}
+@media(max-width:480px){
+  .priority .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;}
+  .priority .actions .button{width:100%;justify-content:flex-start;flex-wrap:nowrap;min-height:48px;padding:12px 18px;}
+  .priority .actions .button .action-arrow{margin-left:auto;}
+}
+
+/* Align the 25px Figma eye with the 20px dashboard icons and label. */
+.metric-heading .supervision-icon {margin-top:-3px;margin-bottom:-2px;}
