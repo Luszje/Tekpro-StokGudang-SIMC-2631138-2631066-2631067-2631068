@@ -72,7 +72,7 @@ def login():
 def logout():
     session.clear()
     return redirect('/login')
-PAGES = {'dashboard': 'Dashboard', 'catalog': 'Katalog Produk', 'in': 'Barang Masuk', 'out': 'Barang Keluar', 'transfer': 'Relokasi Stok', 'history': 'Riwayat', 'damage': 'Barang Rusak', 'report': 'Laporan Konsolidasi', 'admin': 'Admin'}
+PAGES = {'dashboard': 'Dashboard', 'catalog': 'Katalog Produk', 'warehouse': 'Gudang', 'in': 'Barang Masuk', 'out': 'Barang Keluar', 'transfer': 'Relokasi Stok', 'history': 'Riwayat', 'damage': 'Barang Rusak', 'report': 'Laporan Konsolidasi', 'admin': 'Admin'}
 
 def product_name(product):
     return product['name'].lower()
